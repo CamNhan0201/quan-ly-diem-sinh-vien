@@ -47,6 +47,19 @@ col3.metric(
     f"{svthapnhat['Họ và tên']} ({svthapnhat['Tổng kết']:.2f})",
 )
 col4.metric("Số SV đạt (>= 5)", f"{sosvdat}/{len(df)}")
+st.subheader("THÔNG TIN CHI TIẾT SINH VIÊN")
+ten_sv = st.selectbox(
+    "Chọn sinh viên:",
+    df["Họ và tên"]
+)
+sv = df[df["Họ và tên"] == ten_sv].iloc[0]
+
+st.write("Họ và tên:", sv["Họ và tên"])
+st.write("Điểm chuyên cần:", sv["Chuyên cần"])
+st.write("Điểm giữa kỳ:", sv["Giữa kỳ"])
+st.write("Điểm cuối kỳ:", sv["Cuối kỳ"])
+st.write("Điểm tổng kết:", round(sv["Tổng kết"], 2))
+st.write("Xếp loại:", sv["Xếp loại"])
 fig, ax = plt.subplots(figsize=(10, 6))
 ax.barh(df["Họ và tên"], df["Tổng kết"])
 ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
