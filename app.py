@@ -54,3 +54,13 @@ ax.set_ylabel("Họ tên sinh viên")
 ax.set_xlim(0, 10)
 plt.tight_layout()
 st.pyplot(fig)
+st.divider()
+st.markdown(
+    """
+    <div style="text-align: center; font-size: 12px; color: gray;">
+        Người tạo ứng dụng: Nguyễn Thị Cẩm Nhân<br>
+        MSSV: 082308007679
+    </div>
+    """,
+    unsafe_allow_html=True
+)
