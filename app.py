@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 st.set_page_config(page_title="Quản lý điểm sinh viên", layout="wide")
+st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 data = {
     "Họ và tên": [
         "An", "Bình", "Chi", "Dũng", "Hà",
