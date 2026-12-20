@@ -1,52 +1,56 @@
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
+import streamlit as st
+st.set_page_config(page_title="Quản lý điểm sinh viên", layout="wide")
 data = {
-    "Họ và tên": ["An", "Bình", "Chi", "Dũng", "Hà",
-               "Lan", "Minh", "Nam", "Phúc", "Trang"],
-
+    "Họ và tên": [
+        "An", "Bình", "Chi", "Dũng", "Hà",
+        "Lan", "Minh", "Nam", "Phúc", "Trang",
+    ],
     "Chuyên cần": [8, 9, 7, 10, 8, 6, 9, 8, 7, 10],
-
     "Giữa kỳ": [7, 8, 8, 9, 7, 7, 9, 8, 8, 9],
-
-    "Cuối kỳ": [8, 9, 7, 9, 8, 6, 8, 7, 9, 10]
+    "Cuối kỳ": [8, 9, 7, 9, 8, 6, 8, 7, 9, 10],
 }
-
 df = pd.DataFrame(data)
-print("BẢNG ĐIỂM SINH VIÊN")
-display(df)
+st.subheader("BẢNG ĐIỂM SINH VIÊN")
+st.dataframe(df, use_container_width=True)
 df["Tổng kết"] = (
-    df["Chuyên cần"] * 0.2 +
-    df["Giữa kỳ"] * 0.3 +
-    df["Cuối kỳ"] * 0.5
+    df["Chuyên cần"] * 0.2
+    + df["Giữa kỳ"] * 0.3
+    + df["Cuối kỳ"] * 0.5
 )
-display(df)
 def xep_loai(dtk):
     if dtk >= 8.5:
         return "Giỏi"
-    elif 7.0<=dtk<8.5:
+    elif 7.0 <= dtk < 8.5:
         return "Khá"
-    elif 5.0<=dtk<7.0:
+    elif 5.0 <= dtk < 7.0:
         return "Trung bình"
     else:
         return "Yếu"
 df["Xếp loại"] = df["Tổng kết"].apply(xep_loai)
-display(df)
+st.subheader("BẢNG ĐIỂM TỔNG KẾT & XẾP LOẠI")
+st.dataframe(df, use_container_width=True)
 diemtb = df["Tổng kết"].mean()
 svcaonhat = df.loc[df["Tổng kết"].idxmax()]
 svthapnhat = df.loc[df["Tổng kết"].idxmin()]
 sosvdat = (df["Tổng kết"] >= 5).sum()
-print("Điểm trung bình của lớp: ", diemtb)
-print("Sinh viên có điểm cao nhất: ",
-      svcaonhat["Họ và tên"],
-      svcaonhat["Tổng kết"])
-print("Sinh viên có điểm thấp nhất: ",
-      svthapnhat["Họ và tên"],
-      svthapnhat["Tổng kết"])
-print("Số sinh viên đạt: ", sosvdat)
-plt.figure(figsize=(10, 6))
-plt.barh(df["Họ và tên"], df["Tổng kết"])
-plt.title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
-plt.xlabel("Điểm tổng kết")
-plt.ylabel("Họ tên sinh viên")
-plt.xlim(0, 10)
-plt.show()
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Điểm trung bình", f"{diemtb:.2f}")
+col2.metric(
+    "Điểm cao nhất",
+    f"{svcaonhat['Họ và tên']} ({svcaonhat['Tổng kết']:.2f})",
+)
+col3.metric(
+    "Điểm thấp nhất",
+    f"{svthapnhat['Họ và tên']} ({svthapnhat['Tổng kết']:.2f})",
+)
+col4.metric("Số SV đạt (>= 5)", f"{sosvdat}/{len(df)}")
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.barh(df["Họ và tên"], df["Tổng kết"])
+ax.set_title("ĐIỂM TỔNG KẾT CỦA 10 SINH VIÊN")
+ax.set_xlabel("Điểm tổng kết")
+ax.set_ylabel("Họ tên sinh viên")
+ax.set_xlim(0, 10)
+plt.tight_layout()
+st.pyplot(fig)
